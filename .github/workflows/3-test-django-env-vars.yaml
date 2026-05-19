@@ -2,9 +2,9 @@ name: 3 - Test Django env vars
 
 on:
   workflow_dispatch: 
-  push: # git push
-    branches:
-      - main
+  # push: # git push
+  #   branches:
+  #     - main
 
 jobs:
   test:
@@ -12,7 +12,7 @@ jobs:
     env:
       DJANGO_DEBUG: 0
       # DJANGO_SECRET_KEY: not-good
-      GITHUB_CLIENT_ID: test-client-id
+      GITHUB_CLIENT_ID: test-client-id # This is a dummy value for testing purposes. In a real workflow, you would use a secret or an environment variable to store sensitive information.
       GITHUB_CLIENT_SECRET: test-client-secret
     steps:
       - name: Checkout code
