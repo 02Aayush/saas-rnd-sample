@@ -10,7 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 # import os
-from decouple import config # using decouple now it'll take the system env variables over .env file
+from decouple import config, Csv # using decouple now it'll take the system env variables over .env file
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -65,6 +65,24 @@ if DEBUG:
         "127.0.0.1",
         "localhost",
     ]
+
+# Production security (only when DEBUG is off)
+# Railway terminates HTTPS at its proxy and forwards plain HTTP with X-Forwarded-Proto.
+CSRF_TRUSTED_ORIGINS = config(
+    "CSRF_TRUSTED_ORIGINS",
+    cast=Csv(),
+    default="https://*.railway.app",
+)
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = config("SECURE_SSL_REDIRECT", cast=bool, default=True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Start small; raise to 31536000 (1 year) once HTTPS is confirmed everywhere.
+    # No includeSubDomains/preload: *.railway.app is a shared domain.
+    SECURE_HSTS_SECONDS = config("SECURE_HSTS_SECONDS", cast=int, default=3600)
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = "same-origin"
 
 # Application definition
 
