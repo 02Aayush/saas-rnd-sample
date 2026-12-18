@@ -44,10 +44,12 @@ COPY ./src /code
 RUN pip install -r /tmp/requirements.txt
 RUN pip install gunicorn
 
+# Build args are visible to the RUN steps below but are NOT saved into the
+# final image, so the secret key never ships inside it. At runtime Railway
+# provides DJANGO_SECRET_KEY (and the other variables) as environment variables.
 ARG DJANGO_SECRET_KEY
-ENV DJANGO_SECRET_KEY = ${DJANGO_SECRET_KEY}
-ARG DJANGO_DEBUG = 0
-ENV DJANGO_DEBUG = ${DJANGO_DEBUG}
+ARG DJANGO_DEBUG=0
+ENV DJANGO_DEBUG=${DJANGO_DEBUG}
 # database isn't available during build
 # run any other commands that do not need the database
 # such as:
