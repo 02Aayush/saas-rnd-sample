@@ -1,6 +1,6 @@
 # Project status
 
-Snapshot of what works today, based on the code on `main`.
+Snapshot of what works today, based on the code on `main` at **v0.10.0** (see [CHANGELOG](../CHANGELOG.md)).
 
 ```mermaid
 flowchart LR
@@ -50,7 +50,7 @@ flowchart LR
 | CI | Django tests | ⚠️ | manual only; only test is Neon-specific |
 | CI | Scheduled Stripe sync | ⚠️ | exists, cron commented out |
 | Tests | Unit / integration tests | ❌ | none for billing, checkout, permissions |
-| Docs | README, architecture, setup | ✅ | this `docs/` folder |
+| Docs | README, AGENTS, architecture, setup, changelog | ✅ | `docs/`, `CHANGELOG.md` |
 
 **Overall:** the core SaaS loop (sign up → pay → plan stored → groups assigned) works end-to-end
 in Stripe test mode. It is not production-ready: remaining billing issues, no webhooks, no

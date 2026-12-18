@@ -69,6 +69,7 @@ Full walkthrough: [docs/SETUP.md](docs/SETUP.md).
 - [Setup](docs/SETUP.md): step-by-step local setup, Stripe, GitHub OAuth, Docker
 - [Improvements](docs/IMPROVEMENTS.md): bugs and corrections found in the code, with fixes
 - [Roadmap](docs/ROADMAP.md): next stages toward a production SaaS
+- [Changelog](CHANGELOG.md): what changed in each tagged version
 - [AGENTS.md](AGENTS.md): conventions and context for AI coding assistants working in this repo
 
 > Learning project. Use Stripe **test** keys only until the items marked 🔴 in
