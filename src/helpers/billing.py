@@ -2,6 +2,9 @@ import stripe
 from decouple import config
 from . import date_utils
 
+# Re-exported so callers can catch Stripe errors without importing stripe themselves.
+StripeError = stripe.StripeError
+
 DJANGO_DEBUG = config("DJANGO_DEBUG", default=False, cast=bool)
 STRIPE_SECRET_KEY = config("STRIPE_SECRET_KEY", default="", cast=str)
 STRIPE_TEST_OVERRIDE = config("STRIPE_TEST_OVERRIDE", default=False, cast=bool)
@@ -84,7 +87,7 @@ def start_checkout_session(customer_id,
         customer=customer_id,
         success_url=success_url,
         cancel_url=cancel_url,
-        line_items=[{"price": price_stripe_id, "quantity": 2}],
+        line_items=[{"price": price_stripe_id, "quantity": 1}],
         mode="subscription",
     )
     
@@ -149,6 +152,7 @@ def get_checkout_customer_plan(session_id):
     subscription_data = serilize_subscription_data(sub_r)
     
     data = {
+        "checkout_status": checkout_r.status,
         "customer_id": customer_id,
         "plan_id": sub_plan.id,
         "sub_stripe_id": sub_stripe_id,
