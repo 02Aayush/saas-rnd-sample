@@ -70,7 +70,7 @@ plan-gated product features, no tests, and some security gaps.
 - Deleting a plan sets prices/user subs to `NULL` instead of protecting them.
 
 ### Security
-- `src/db_backup.json` (users, password hashes, emails, sessions) was pushed to GitHub (now untracked; still in history).
+- `src/db_backup.json` (users, password hashes, emails, sessions) was pushed to GitHub; now purged from all history, but passwords/sessions/keys it exposed still need rotating.
 
 ### Engineering
 - Bare `except:` and `print()` used throughout; no logging config.

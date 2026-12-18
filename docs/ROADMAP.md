@@ -14,8 +14,8 @@ flowchart LR
 ## Stage 1 — Fix & stabilise
 *Skill: debugging, testing, safe config.*
 - ~~Checkout quantity, success-view auth, Dockerfile `ENV`, workflow secret echo~~ (done).
-- ~~Production security settings (#5), user list exposure (#7)~~ (done) — all 🔴 items are closed except purging `db_backup.json` from git history (#2, optional).
-- Commit the `db_backup.json` untrack; rotate affected passwords and sessions.
+- ~~Production security settings (#5), user list exposure (#7)~~ (done) — all 🔴 items are closed.
+- ~~Purge `db_backup.json` from history~~ (done); rotate affected passwords, sessions and the old Stripe test key.
 - Env-driven settings with safe defaults (`ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, email backend, debug).
 - Fix or delete the broken demo pages (`/about/`, `/hello-world/`, `/protected/*`) and the legacy `auth` app.
 - Fix `vendor_pull` theme URL (or switch to a Tailwind build step).

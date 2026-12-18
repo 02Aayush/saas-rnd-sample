@@ -13,7 +13,7 @@ Older versions were tagged afterwards on the commit that completed each mileston
 ### Security
 - Production settings when `DEBUG` is off: HTTPS redirect, secure cookies, HSTS (env-configurable), `CSRF_TRUSTED_ORIGINS`, nosniff, referrer policy.
 - `/profiles/` list requires `auth.view_user`; profile detail limited to the owner or that permission.
-- `src/db_backup.json` (user/session data) is no longer tracked and is git-ignored. It still exists in older commits.
+- `src/db_backup.json` (user/session data) is git-ignored and was purged from the entire git history (history rewritten 2026-12-18; all tags re-created). A hard-coded Stripe test key and the default Django dev key were also scrubbed from old commits.
 ### Added
 - `README.md`, `AGENTS.md`, `.env.example`, `CHANGELOG.md`, `docs/` (architecture, status, setup, improvements, roadmap).
 
